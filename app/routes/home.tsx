@@ -1,5 +1,5 @@
+import AddProductModal from "~/components/AddProduct/AddProductModal";
 import type { Route } from "./+types/home";
-import { Welcome } from "../welcome/welcome";
 
 export function meta({}: Route.MetaArgs) {
   return [
@@ -9,5 +9,14 @@ export function meta({}: Route.MetaArgs) {
 }
 
 export default function Home() {
-  return <Welcome />;
+  return (
+    <>
+      <main className="py-5 px-8">
+        <section className="flex justify-between items-center">
+          <h1 className="text-4xl">Product List</h1>
+          <AddProductModal />
+        </section>
+      </main>
+    </>
+  );
 }
