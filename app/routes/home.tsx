@@ -1,5 +1,6 @@
 import AddProductModal from "~/components/AddProduct/AddProductModal";
 import type { Route } from "./+types/home";
+import { getProducts } from "~/api/productsApi";
 
 export function meta({}: Route.MetaArgs) {
   return [
@@ -7,8 +8,12 @@ export function meta({}: Route.MetaArgs) {
     { name: "description", content: "Welcome to React Router!" },
   ];
 }
-
-export default function Home() {
+export async function loader() {
+  const product = await getProducts();
+  return product;
+}
+export default function Home({ loaderData }: Route.ComponentProps) {
+  console.log(loaderData);
   return (
     <>
       <main className="py-5 px-8">

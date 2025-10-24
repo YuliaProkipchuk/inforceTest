@@ -1,8 +1,8 @@
 "use client";
+import { useState } from "react";
 import {
   Dialog,
   DialogContent,
-  DialogDescription,
   DialogHeader,
   DialogTitle,
   DialogTrigger,
@@ -10,18 +10,20 @@ import {
 import AddProductForm from "./AddProductForm";
 
 function AddProductModal() {
+  const [open, setIsOpen] = useState(false);
+  const closeModal = () => {
+    setIsOpen(false);
+  };
   return (
-    <Dialog>
-      <DialogTrigger>
-        <button className="rounded px-3 py-1 bg-blue-400 cursor-pointer">
-          Add
-        </button>
+    <Dialog open={open} onOpenChange={setIsOpen}>
+      <DialogTrigger className="rounded px-3 py-1 bg-blue-400 cursor-pointer">
+        Add
       </DialogTrigger>
-      <DialogContent>
+      <DialogContent className="p-[15px]">
         <DialogHeader>
           <DialogTitle>New Product</DialogTitle>
-          <AddProductForm />
         </DialogHeader>
+        <AddProductForm />
       </DialogContent>
     </Dialog>
   );

@@ -1,0 +1,23 @@
+{
+    "products": [
+        {
+            "id": 1,
+            "imageUrl": "https://example.com/product1.jpg",
+            "name": "Laptop",
+            "count": 5,
+            "size": {
+                "width": 30,
+                "height": 20
+            },
+            "weight": "2kg",
+            "comments": [
+                {
+                    "id": 1,
+                    "productId": 1,
+                    "description": "Great product!",
+                    "date": "2024-10-24"
+                }
+            ]
+        }
+    ]
+}
