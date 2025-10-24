@@ -1,68 +1,46 @@
 import { useState } from "react";
-import { ValidationErrors, type AddProductErrors } from "~/types/Error";
+import { useRevalidator } from "react-router";
+import { createProduct } from "~/api/productsApi";
+import { type AddProductErrors } from "~/types/Error";
 import type { Product } from "~/types/Product";
+import { validateInputData } from "~/utils/validateInput";
 
-function AddProductForm() {
+type Props = {
+  closeForm: () => void;
+};
+function AddProductForm({ closeForm }: Props) {
   const [errors, setErrors] = useState<AddProductErrors | null>(null);
   const [isPending, setIsPending] = useState(false);
-
-  function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
+  const revalidator = useRevalidator();
+  async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    setIsPending(true);
-    setErrors(null);
-    const formData = new FormData(e.currentTarget);
-    const data: Omit<Product, "id" | "comments"> = {
-      name: formData.get("name") as string,
-      imageUrl: formData.get("imageUrl") as string,
-      weight: formData.get("weight") as string,
-      size: {
-        width: Number(formData.get("width") as string),
-        height: Number(formData.get("height") as string),
-      },
-    };
-    console.log(data);
-    validateInputData(data);
-    setIsPending(false);
-    if (!errors) {
-      console.log("eeeee");
+    try {
+      setIsPending(true);
+      setErrors(null);
+      const formData = new FormData(e.currentTarget);
+      const data: Omit<Product, "id" | "comments"> = {
+        name: formData.get("name") as string,
+        imageUrl: formData.get("imageUrl") as string,
+        weight: formData.get("weight") as string,
+        size: {
+          width: Number(formData.get("width") as string),
+          height: Number(formData.get("height") as string),
+        },
+        count: Number(formData.get("count") as string),
+      };
+      setErrors(validateInputData(data));
+      if (!errors) {
+        await createProduct(data);
+      }
+      closeForm();
+      revalidator.revalidate();
+    } catch (error) {
+    } finally {
+      setIsPending(false);
     }
   }
 
-  function validateInputData(data: Omit<Product, "id" | "comments">) {
-    const imageUrlRegex =
-      /^https?:\/\/.+\.(jpg|jpeg|png|gif|webp|svg)(\?.*)?$/i;
-
-    if (!data.name || !data.name.trim()) {
-      setErrors((prev) => ({
-        ...prev,
-        name: ValidationErrors.Name,
-      }));
-    }
-    if (!data.imageUrl || !imageUrlRegex.test(data.imageUrl)) {
-      setErrors((prev) => ({
-        ...prev,
-        imageUrl: ValidationErrors.ImageUrl,
-      }));
-    }
-    if (!data.weight || !data.weight.trim()) {
-      setErrors((prev) => ({
-        ...prev,
-        weight: ValidationErrors.Weight,
-      }));
-    }
-    if (!data.size || data.size.height < 1) {
-      setErrors((prev) => ({
-        ...prev,
-        height: ValidationErrors.Height,
-      }));
-    }
-    if (!data.size || data.size.width < 1) {
-      setErrors((prev) => ({
-        ...prev,
-        width: ValidationErrors.Width,
-      }));
-    }
-  }
+  
   return (
     <form className="space-y-3 mt-3 w-full" onSubmit={handleSubmit}>
       <div className="flex flex-col gap-1">
@@ -106,6 +84,20 @@ function AddProductForm() {
         )}
       </div>
       <div className="flex flex-col gap-1">
+        <label htmlFor="weight">Count</label>
+        <input
+          type="number"
+          id="count"
+          name="count"
+          placeholder="1"
+          className="rounded border px-2 py-1"
+          required
+        />
+        {errors?.count && (
+          <p className="text-red-500 text-sm">{errors.count}</p>
+        )}
+      </div>
+      <div className="flex flex-col gap-1">
         <p>Size</p>
         <div className="flex gap-4">
           <div className="flex flex-col gap-1">
@@ -144,6 +136,8 @@ function AddProductForm() {
         <button
           type="reset"
           className="rounded border px-3 py-1 cursor-pointer"
+          onClick={closeForm}
+
         >
           Cancel
         </button>

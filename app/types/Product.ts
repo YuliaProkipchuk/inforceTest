@@ -3,10 +3,11 @@ type Size = {
   height: number;
 };
 export type Product = {
-  id: number;
+  id: string;
   name: string;
   imageUrl: string;
   weight: string;
   size: Size;
+  count:number
   comments: Comment[];
 };

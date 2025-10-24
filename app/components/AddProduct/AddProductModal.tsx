@@ -23,7 +23,7 @@ function AddProductModal() {
         <DialogHeader>
           <DialogTitle>New Product</DialogTitle>
         </DialogHeader>
-        <AddProductForm />
+        <AddProductForm closeForm={closeModal}/>
       </DialogContent>
     </Dialog>
   );

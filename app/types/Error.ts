@@ -4,6 +4,7 @@ export enum ValidationErrors {
   Weight = "The weight is required",
   Width = "The width is invalid",
   Height = "The height is invalid",
+  Count = "Count must be greater than 1",
 }
 
 export type AddProductErrors = {
@@ -12,4 +13,5 @@ export type AddProductErrors = {
   weight?: string;
   width?: string;
   height?: string;
+  count?: string;
 };

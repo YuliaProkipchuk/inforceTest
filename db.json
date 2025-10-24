@@ -1,23 +1,53 @@
 {
-    "products": [
+  "products": [
+    {
+      "id": "1010",
+      "name": "normal name1",
+      "imageUrl": "https://media.istockphoto.com/id/517188688/photo/mountain-landscape.jpg?s=612x612&w=0&k=20&c=A63koPKaCyIwQWOTFBRWXj_PwCrR4cEoOw2S9Q7yVl8=",
+      "weight": "200g",
+      "size": {
+        "width": 4,
+        "height": 9
+      },
+      "count": 5,
+      "comments": []
+    },
+    {
+      "id": "435b",
+      "name": "test 2",
+      "imageUrl": "https://media.istockphoto.com/id/517188688/photo/mountain-landscape.jpg?s=612x612&w=0&k=20&c=A63koPKaCyIwQWOTFBRWXj_PwCrR4cEoOw2S9Q7yVl8=",
+      "weight": "200g",
+      "size": {
+        "width": 6,
+        "height": 7
+      },
+      "comments": [
         {
-            "id": 1,
-            "imageUrl": "https://example.com/product1.jpg",
-            "name": "Laptop",
-            "count": 5,
-            "size": {
-                "width": 30,
-                "height": 20
-            },
-            "weight": "2kg",
-            "comments": [
-                {
-                    "id": 1,
-                    "productId": 1,
-                    "description": "Great product!",
-                    "date": "2024-10-24"
-                }
-            ]
+          "id": 1761320263865,
+          "productId": "435b",
+          "description": "hello",
+          "date": "24.10.2025 18:37"
+        },
+        {
+          "id": 1761320316564,
+          "productId": "435b",
+          "description": "124",
+          "date": "24.10.2025 18:38"
         }
-    ]
+      ],
+      "count": 11
+    },
+    {
+      "id": "239d",
+      "name": "test",
+      "imageUrl": "https://static.vecteezy.com/vite/assets/photo-masthead-375-BoK_p8LG.webp",
+      "weight": "200g",
+      "size": {
+        "width": 1111,
+        "height": 111
+      },
+      "count": 2,
+      "comments": []
+    }
+  ]
 }
